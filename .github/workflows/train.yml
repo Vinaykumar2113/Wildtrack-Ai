@@ -1,0 +1,40 @@
+name: Train
+# Trains on GitHub's own computers and puts the result on the trained-model branch.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["training/**", "wildtrack/image.py", ".github/workflows/train.yml"]
+permissions:
+  contents: write
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: |
+          pip install torch==2.5.1 torchvision==0.20.1 --index-url https://download.pytorch.org/whl/cpu
+          pip install "numpy>=2" Pillow onnx onnxruntime
+      - name: Download the CCT20 photos (6 GB)
+        run: |
+          mkdir data && cd data
+          base=https://storage.googleapis.com/public-datasets-lila/caltechcameratraps
+          curl -fsSL $base/eccv_18_annotations.tar.gz | tar xz
+          curl -fsSL --retry 3 -o photos.tar.gz $base/eccv_18_all_images_sm.tar.gz
+          tar xzf photos.tar.gz && rm photos.tar.gz
+          ls; df -h . | tail -1
+      - name: Quick check that every step works
+        run: python -m training.train data --epochs 1 --limit 200 --out /tmp/check
+      - name: Train
+        run: python -m training.train data
+      - name: Save the model
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B trained-model
+          git add model examples
+          git commit -m "Add the trained model and its results"
+          git push --force origin trained-model
