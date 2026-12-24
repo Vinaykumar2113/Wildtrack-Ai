@@ -1,0 +1,236 @@
+{
+  "classes": [
+    "badger",
+    "bird",
+    "bobcat",
+    "car",
+    "cat",
+    "coyote",
+    "deer",
+    "dog",
+    "fox",
+    "opossum",
+    "rabbit",
+    "raccoon",
+    "rodent",
+    "skunk",
+    "squirrel"
+  ],
+  "threshold": 0.6,
+  "seed": 7,
+  "training_photos": {
+    "badger": 3,
+    "bird": 484,
+    "bobcat": 785,
+    "car": 668,
+    "cat": 1287,
+    "coyote": 1403,
+    "deer": 42,
+    "dog": 820,
+    "fox": 5,
+    "opossum": 2726,
+    "rabbit": 2443,
+    "raccoon": 1027,
+    "rodent": 375,
+    "skunk": 229,
+    "squirrel": 1249
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "loss": 2.044,
+      "cis_val": 65.7,
+      "trans_val": 18.2
+    },
+    {
+      "epoch": 2,
+      "loss": 1.535,
+      "cis_val": 66.5,
+      "trans_val": 23.1
+    },
+    {
+      "epoch": 3,
+      "loss": 1.431,
+      "cis_val": 60.5,
+      "trans_val": 14.4
+    },
+    {
+      "epoch": 4,
+      "loss": 1.303,
+      "cis_val": 76.6,
+      "trans_val": 22.3
+    },
+    {
+      "epoch": 5,
+      "loss": 1.186,
+      "cis_val": 79.1,
+      "trans_val": 26.9
+    },
+    {
+      "epoch": 6,
+      "loss": 1.087,
+      "cis_val": 83.2,
+      "trans_val": 32.0
+    },
+    {
+      "epoch": 7,
+      "loss": 1.008,
+      "cis_val": 84.9,
+      "trans_val": 32.3
+    },
+    {
+      "epoch": 8,
+      "loss": 0.973,
+      "cis_val": 85.5,
+      "trans_val": 32.8
+    }
+  ],
+  "cis_test": {
+    "photos": 14646,
+    "accuracy_percent": 73.0,
+    "balanced_accuracy_percent": 63.3,
+    "answered_percent": 71.9,
+    "accuracy_when_answered_percent": 83.7,
+    "per_class": {
+      "badger": {
+        "photos": 4,
+        "found_percent": 0.0
+      },
+      "bird": {
+        "photos": 573,
+        "found_percent": 63.0
+      },
+      "bobcat": {
+        "photos": 897,
+        "found_percent": 83.9
+      },
+      "car": {
+        "photos": 791,
+        "found_percent": 99.4
+      },
+      "cat": {
+        "photos": 1632,
+        "found_percent": 72.0
+      },
+      "coyote": {
+        "photos": 1326,
+        "found_percent": 66.8
+      },
+      "deer": {
+        "photos": 162,
+        "found_percent": 39.5
+      },
+      "dog": {
+        "photos": 845,
+        "found_percent": 62.4
+      },
+      "fox": {
+        "photos": 2,
+        "found_percent": 50.0
+      },
+      "opossum": {
+        "photos": 4524,
+        "found_percent": 76.3
+      },
+      "rabbit": {
+        "photos": 1757,
+        "found_percent": 66.6
+      },
+      "raccoon": {
+        "photos": 1047,
+        "found_percent": 84.4
+      },
+      "rodent": {
+        "photos": 233,
+        "found_percent": 49.8
+      },
+      "skunk": {
+        "photos": 194,
+        "found_percent": 82.5
+      },
+      "squirrel": {
+        "photos": 659,
+        "found_percent": 53.0
+      }
+    },
+    "top_mistakes": {
+      "opossum called raccoon": 680,
+      "coyote called bobcat": 232,
+      "squirrel called rabbit": 189,
+      "rabbit called squirrel": 179,
+      "dog called bobcat": 177
+    }
+  },
+  "trans_test": {
+    "photos": 21488,
+    "accuracy_percent": 51.8,
+    "balanced_accuracy_percent": 40.9,
+    "answered_percent": 39.0,
+    "accuracy_when_answered_percent": 77.1,
+    "per_class": {
+      "badger": {
+        "photos": 14,
+        "found_percent": 14.3
+      },
+      "bird": {
+        "photos": 224,
+        "found_percent": 39.3
+      },
+      "bobcat": {
+        "photos": 2329,
+        "found_percent": 39.2
+      },
+      "car": {
+        "photos": 1113,
+        "found_percent": 99.2
+      },
+      "cat": {
+        "photos": 1418,
+        "found_percent": 22.0
+      },
+      "coyote": {
+        "photos": 2249,
+        "found_percent": 37.5
+      },
+      "dog": {
+        "photos": 888,
+        "found_percent": 65.8
+      },
+      "fox": {
+        "photos": 1,
+        "found_percent": 0.0
+      },
+      "opossum": {
+        "photos": 5504,
+        "found_percent": 65.2
+      },
+      "rabbit": {
+        "photos": 843,
+        "found_percent": 32.4
+      },
+      "raccoon": {
+        "photos": 5469,
+        "found_percent": 49.6
+      },
+      "rodent": {
+        "photos": 58,
+        "found_percent": 0.0
+      },
+      "skunk": {
+        "photos": 328,
+        "found_percent": 57.9
+      },
+      "squirrel": {
+        "photos": 1050,
+        "found_percent": 50.1
+      }
+    },
+    "top_mistakes": {
+      "raccoon called opossum": 835,
+      "opossum called bobcat": 650,
+      "raccoon called bobcat": 637,
+      "opossum called rabbit": 400,
+      "raccoon called rabbit": 376
+    }
+  }
+}
