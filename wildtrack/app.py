@@ -15,6 +15,8 @@ from .classifier import Classifier
 
 MAX_BYTES = 15 * 1024 * 1024
 DATE_TAKEN = 0x9003
+# The model never saw these in training, so only a person can choose them.
+PERSON_ONLY = ["empty", "other animal"]
 
 app = FastAPI(title="WildTrack AI", version="1.0.0")
 
@@ -44,7 +46,8 @@ def page():
 
 @app.get("/api/classes")
 def classes(classifier: Classifier = Depends(get_classifier)):
-    return classifier.classes
+    """What a person can choose from."""
+    return classifier.classes + [c for c in PERSON_ONLY if c not in classifier.classes]
 
 
 @app.post("/api/sightings", status_code=201)
@@ -89,7 +92,7 @@ def photo(sighting_id: int):
 
 @app.put("/api/sightings/{sighting_id}")
 def decide(sighting_id: int, body: Decision, classifier: Classifier = Depends(get_classifier)):
-    if body.species not in classifier.classes:
+    if body.species not in classes(classifier):
         raise HTTPException(422, "Choose one of the listed animals")
     if not store.set_species(sighting_id, body.species):
         raise HTTPException(404, "Sighting not found")

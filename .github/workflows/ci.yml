@@ -12,3 +12,14 @@ jobs:
         with: { python-version: "3.12" }
       - run: pip install -r requirements-dev.txt
       - run: pytest -q
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t wildtrack . && docker run -d --name wildtrack -p 8000:8000 wildtrack
+      - name: Send a real photo to the app
+        run: |
+          curl --fail --silent --retry 15 --retry-delay 2 --retry-all-errors localhost:8000/ | grep '<h1>WildTrack AI'
+          curl --fail --silent -F camera=CI -F file=@examples/coyote.jpg localhost:8000/api/sightings | tee /dev/stderr | grep '"predicted"'
+      - if: failure()
+        run: docker logs wildtrack

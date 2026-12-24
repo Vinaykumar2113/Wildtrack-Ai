@@ -10,7 +10,7 @@ from wildtrack.app import app, get_classifier
 class FakeClassifier:
     """Stands in for the model, so these tests check the app and not the predictions."""
 
-    classes, threshold = ["bobcat", "coyote", "empty"], 0.8
+    classes, threshold = ["bobcat", "coyote"], 0.8
     answer = ("coyote", 0.95)
 
     def predict(self, image):
@@ -61,9 +61,10 @@ def test_unsure_answers_wait_for_a_person(client, model):
     assert client.get("/api/counts").json()[0]["species"] == "bobcat"
 
 
-def test_empty_photos_are_not_animals(client, model):
-    model.answer = ("empty", 0.99)
-    upload(client)
+def test_a_person_can_mark_a_photo_empty(client):
+    sighting = upload(client).json()["id"]
+    assert "empty" in client.get("/api/classes").json()
+    assert client.put(f"/api/sightings/{sighting}", json={"species": "empty"}).status_code == 200
     assert client.get("/api/counts").json() == []
 
 
